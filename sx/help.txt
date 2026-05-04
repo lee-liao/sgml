@@ -1,0 +1,2 @@
+d:\MyCode\xml\sgml\sx\sx.exe:E: invalid option "h"
+d:\MyCode\xml\sgml\sx\sx.exe:I: usage is "d:\MyCode\xml\sgml\sx\sx.exe [-vCeg] [-b encoding] [-f error_file] [-c catalog_sysid] [-D dir] [-a link_type] [-A arch] [-E max_errors] [-i entity] [-w warning_type] [-x xml_output_option] sysid..."

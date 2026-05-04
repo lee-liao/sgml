@@ -1,0 +1,15 @@
+<!-- Character entity set. Typical invocation:
+     <!ENTITY % ATAmisc PUBLIC
+       "ISO 8879:1986//ENTITIES Added ATA 100 misc//EN">
+     %ATAmisc;
+-->
+<!-- incompete mapping to Unicode by MiU -->
+<!-- based on standard ATAmisc file, only characters encountered to date are included -->
+
+<!-- ========================================================= -->
+<!--          ENTITIES                                         -->
+<!-- ========================================================= -->
+
+
+<!ENTITY sub2 "&#8322;"><!-- =subscript two -->
+<!ENTITY sub3 "&#8323;"><!-- =subscript three -->

@@ -1,0 +1,5 @@
+# Gitignore for AIPC conversion project
+AIPC.SGM
+aipc.xml
+log.txt
+*.log

@@ -1,0 +1,8 @@
+# Gitignore for AMM conversion project
+AMM.SGM
+amm.xml
+log.txt
+*.zip
+*.7z
+*.log
+extra-files-in-sgml-pack/

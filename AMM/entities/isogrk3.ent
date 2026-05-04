@@ -1,0 +1,84 @@
+
+<!--
+     File isogrk3.ent produced by the XSL script entities.xsl
+     from input data in unicode.xml.
+
+     Please report any errors to David Carlisle
+     via the public W3C list www-math@w3.org.
+
+     The numeric character values assigned to each entity
+     (should) match the Unicode assignments in Unicode 4.0.
+
+     Entity names in this file are derived from files carrying the
+     following notice:
+
+     (C) International Organization for Standardization 1986
+     Permission to copy in any form is granted for use with
+     conforming SGML systems and applications as defined in
+     ISO 8879, provided this notice is included in all copies.
+
+-->
+
+
+<!-- 
+     Version: $Id: isogrk3.ent,v 1.1 2005/11/21 22:00:02 miu Exp $
+
+       Public identifier: ISO 8879:1986//ENTITIES Greek Symbols//EN//XML
+       System identifier: http://www.w3.org/2003/entities/iso8879/isogrk3.ent
+
+     The public identifier should always be used verbatim.
+     The system identifier may be changed to suit local requirements.
+
+     Typical invocation:
+
+       <!ENTITY % isogrk3 PUBLIC
+         "ISO 8879:1986//ENTITIES Greek Symbols//EN//XML"
+         "http://www.w3.org/2003/entities/iso8879/isogrk3.ent"
+       >
+       %isogrk3;
+
+-->
+
+<!ENTITY alpha            "&#945;" ><!--GREEK SMALL LETTER ALPHA -->
+<!ENTITY beta             "&#946;" ><!--GREEK SMALL LETTER BETA -->
+<!ENTITY chi              "&#967;" ><!--GREEK SMALL LETTER CHI -->
+<!ENTITY Delta            "&#916;" ><!--GREEK CAPITAL LETTER DELTA -->
+<!ENTITY delta            "&#948;" ><!--GREEK SMALL LETTER DELTA -->
+<!ENTITY epsi             "&#1013;" ><!--GREEK LUNATE EPSILON SYMBOL -->
+<!ENTITY epsis            "&#1013;" ><!--GREEK LUNATE EPSILON SYMBOL -->
+<!ENTITY epsiv            "&#949;" ><!--GREEK SMALL LETTER EPSILON -->
+<!ENTITY eta              "&#951;" ><!--GREEK SMALL LETTER ETA -->
+<!ENTITY Gamma            "&#915;" ><!--GREEK CAPITAL LETTER GAMMA -->
+<!ENTITY gamma            "&#947;" ><!--GREEK SMALL LETTER GAMMA -->
+<!ENTITY gammad           "&#989;" ><!--GREEK SMALL LETTER DIGAMMA -->
+<!ENTITY iota             "&#953;" ><!--GREEK SMALL LETTER IOTA -->
+<!ENTITY kappa            "&#954;" ><!--GREEK SMALL LETTER KAPPA -->
+<!ENTITY kappav           "&#1008;" ><!--GREEK KAPPA SYMBOL -->
+<!ENTITY Lambda           "&#923;" ><!--GREEK CAPITAL LETTER LAMDA -->
+<!ENTITY lambda           "&#955;" ><!--GREEK SMALL LETTER LAMDA -->
+<!ENTITY mu               "&#956;" ><!--GREEK SMALL LETTER MU -->
+<!ENTITY nu               "&#957;" ><!--GREEK SMALL LETTER NU -->
+<!ENTITY Omega            "&#937;" ><!--GREEK CAPITAL LETTER OMEGA -->
+<!ENTITY omega            "&#969;" ><!--GREEK SMALL LETTER OMEGA -->
+<!ENTITY Phi              "&#934;" ><!--GREEK CAPITAL LETTER PHI -->
+<!ENTITY phis             "&#981;" ><!--GREEK PHI SYMBOL -->
+<!ENTITY phiv             "&#966;" ><!--GREEK SMALL LETTER PHI -->
+<!ENTITY Pi               "&#928;" ><!--GREEK CAPITAL LETTER PI -->
+<!ENTITY pi               "&#960;" ><!--GREEK SMALL LETTER PI -->
+<!ENTITY piv              "&#982;" ><!--GREEK PI SYMBOL -->
+<!ENTITY Psi              "&#936;" ><!--GREEK CAPITAL LETTER PSI -->
+<!ENTITY psi              "&#968;" ><!--GREEK SMALL LETTER PSI -->
+<!ENTITY rho              "&#961;" ><!--GREEK SMALL LETTER RHO -->
+<!ENTITY rhov             "&#1009;" ><!--GREEK RHO SYMBOL -->
+<!ENTITY Sigma            "&#931;" ><!--GREEK CAPITAL LETTER SIGMA -->
+<!ENTITY sigma            "&#963;" ><!--GREEK SMALL LETTER SIGMA -->
+<!ENTITY sigmav           "&#962;" ><!--GREEK SMALL LETTER FINAL SIGMA -->
+<!ENTITY tau              "&#964;" ><!--GREEK SMALL LETTER TAU -->
+<!ENTITY Theta            "&#920;" ><!--GREEK CAPITAL LETTER THETA -->
+<!ENTITY thetas           "&#952;" ><!--GREEK SMALL LETTER THETA -->
+<!ENTITY thetav           "&#977;" ><!--GREEK THETA SYMBOL -->
+<!ENTITY Upsi             "&#978;" ><!--GREEK UPSILON WITH HOOK SYMBOL -->
+<!ENTITY upsi             "&#965;" ><!--GREEK SMALL LETTER UPSILON -->
+<!ENTITY Xi               "&#926;" ><!--GREEK CAPITAL LETTER XI -->
+<!ENTITY xi               "&#958;" ><!--GREEK SMALL LETTER XI -->
+<!ENTITY zeta             "&#950;" ><!--GREEK SMALL LETTER ZETA -->

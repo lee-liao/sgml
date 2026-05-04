@@ -1,0 +1,121 @@
+
+<!--
+     File isonum.ent produced by the XSL script entities.xsl
+     from input data in unicode.xml.
+
+     Please report any errors to David Carlisle
+     via the public W3C list www-math@w3.org.
+
+     The numeric character values assigned to each entity
+     (should) match the Unicode assignments in Unicode 4.0.
+
+     Entity names in this file are derived from files carrying the
+     following notice:
+
+     (C) International Organization for Standardization 1986
+     Permission to copy in any form is granted for use with
+     conforming SGML systems and applications as defined in
+     ISO 8879, provided this notice is included in all copies.
+
+-->
+
+
+<!-- 
+     Version: $Id: isonum.ent,v 1.1 2005/11/21 22:00:02 miu Exp $
+
+       Public identifier: ISO 8879:1986//ENTITIES Numeric and Special Graphic//EN//XML
+       System identifier: http://www.w3.org/2003/entities/iso8879/isonum.ent
+
+     The public identifier should always be used verbatim.
+     The system identifier may be changed to suit local requirements.
+
+     Typical invocation:
+
+       <!ENTITY % isonum PUBLIC
+         "ISO 8879:1986//ENTITIES Numeric and Special Graphic//EN//XML"
+         "http://www.w3.org/2003/entities/iso8879/isonum.ent"
+       >
+       %isonum;
+
+-->
+
+<!ENTITY amp              "&#38;#38;" ><!--AMPERSAND -->
+<!ENTITY apos             "&#39;"   ><!--APOSTROPHE -->
+<!ENTITY ast              "&#42;"   ><!--ASTERISK -->
+<!ENTITY brvbar           "&#166;"  ><!--BROKEN BAR -->
+<!ENTITY bsol             "&#92;"   ><!--REVERSE SOLIDUS -->
+<!ENTITY cent             "&#162;"  ><!--CENT SIGN -->
+<!ENTITY colon            "&#58;"   ><!--COLON -->
+<!ENTITY comma            "&#44;"   ><!--COMMA -->
+<!ENTITY commat           "&#64;"   ><!--COMMERCIAL AT -->
+<!ENTITY copy             "&#169;"  ><!--COPYRIGHT SIGN -->
+<!ENTITY curren           "&#164;"  ><!--CURRENCY SIGN -->
+<!ENTITY darr             "&#8595;" ><!--DOWNWARDS ARROW -->
+<!ENTITY deg              "&#176;"  ><!--DEGREE SIGN -->
+<!ENTITY divide           "&#247;"  ><!--DIVISION SIGN -->
+<!ENTITY dollar           "&#36;"   ><!--DOLLAR SIGN -->
+<!ENTITY equals           "&#61;"   ><!--EQUALS SIGN -->
+<!ENTITY excl             "&#33;"   ><!--EXCLAMATION MARK -->
+<!ENTITY frac12           "&#189;"  ><!--VULGAR FRACTION ONE HALF -->
+<!ENTITY frac14           "&#188;"  ><!--VULGAR FRACTION ONE QUARTER -->
+<!ENTITY frac18           "&#8539;" ><!--VULGAR FRACTION ONE EIGHTH -->
+<!ENTITY frac34           "&#190;"  ><!--VULGAR FRACTION THREE QUARTERS -->
+<!ENTITY frac38           "&#8540;" ><!--VULGAR FRACTION THREE EIGHTHS -->
+<!ENTITY frac58           "&#8541;" ><!--VULGAR FRACTION FIVE EIGHTHS -->
+<!ENTITY frac78           "&#8542;" ><!--VULGAR FRACTION SEVEN EIGHTHS -->
+<!ENTITY gt               "&#62;"   ><!--GREATER-THAN SIGN -->
+<!ENTITY half             "&#189;"  ><!--VULGAR FRACTION ONE HALF -->
+<!ENTITY horbar           "&#8213;" ><!--HORIZONTAL BAR -->
+<!-- ENTITY hyphen        "&#8208;" --><!--HYPHEN -->
+<!ENTITY hyphen           "&#45;"   ><!--HYPHEN replaced with HYPHEN-MINUS D18949 -->
+<!ENTITY iexcl            "&#161;"  ><!--INVERTED EXCLAMATION MARK -->
+<!ENTITY iquest           "&#191;"  ><!--INVERTED QUESTION MARK -->
+<!ENTITY laquo            "&#171;"  ><!--LEFT-POINTING DOUBLE ANGLE QUOTATION MARK -->
+<!ENTITY larr             "&#8592;" ><!--LEFTWARDS ARROW -->
+<!ENTITY lcub             "&#123;"  ><!--LEFT CURLY BRACKET -->
+<!ENTITY ldquo            "&#8220;" ><!--LEFT DOUBLE QUOTATION MARK -->
+<!ENTITY lowbar           "&#95;"   ><!--LOW LINE -->
+<!ENTITY lpar             "&#40;"   ><!--LEFT PARENTHESIS -->
+<!ENTITY lsqb             "&#91;"   ><!--LEFT SQUARE BRACKET -->
+<!--<!ENTITY lsquo        "&#8216;" --><!--LEFT SINGLE QUOTATION MARK -->
+<!ENTITY lsquo            "&#39;"   ><!--LEFT SINGLE QUOTATION MARK replaced with APOSTROPHE D18949 -->
+<!ENTITY lt               "&#38;#60;" ><!--LESS-THAN SIGN -->
+<!ENTITY micro            "&#181;"  ><!--MICRO SIGN -->
+<!ENTITY middot           "&#183;"  ><!--MIDDLE DOT -->
+<!ENTITY nbsp             "&#160;"  ><!--NO-BREAK SPACE -->
+<!ENTITY not              "&#172;"  ><!--NOT SIGN -->
+<!ENTITY num              "&#35;"   ><!--NUMBER SIGN -->
+<!ENTITY ohm              "&#8486;" ><!--OHM SIGN -->
+<!ENTITY ordf             "&#170;"  ><!--FEMININE ORDINAL INDICATOR -->
+<!ENTITY ordm             "&#186;"  ><!--MASCULINE ORDINAL INDICATOR -->
+<!ENTITY para             "&#182;"  ><!--PILCROW SIGN -->
+<!ENTITY percnt           "&#37;"   ><!--PERCENT SIGN -->
+<!ENTITY period           "&#46;"   ><!--FULL STOP -->
+<!ENTITY plus             "&#43;"   ><!--PLUS SIGN -->
+<!ENTITY plusmn           "&#177;"  ><!--PLUS-MINUS SIGN -->
+<!ENTITY pound            "&#163;"  ><!--POUND SIGN -->
+<!ENTITY quest            "&#63;"   ><!--QUESTION MARK -->
+<!ENTITY quot             "&#34;"   ><!--QUOTATION MARK -->
+<!ENTITY raquo            "&#187;"  ><!--RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK -->
+<!ENTITY rarr             "&#8594;" ><!--RIGHTWARDS ARROW -->
+<!ENTITY rcub             "&#125;"  ><!--RIGHT CURLY BRACKET -->
+<!ENTITY rdquo            "&#8221;" ><!--RIGHT DOUBLE QUOTATION MARK -->
+<!ENTITY reg              "&#174;"  ><!--REGISTERED SIGN -->
+<!ENTITY rpar             "&#41;"   ><!--RIGHT PARENTHESIS -->
+<!ENTITY rsqb             "&#93;"   ><!--RIGHT SQUARE BRACKET -->
+<!--<!ENTITY rsquo        "&#8217;" --><!--RIGHT SINGLE QUOTATION MARK -->
+<!ENTITY rsquo            "&#39;"   ><!--RIGHT SINGLE QUOTATION MARK replaced with APOSTROPHE D18949 -->
+<!ENTITY sect             "&#167;"  ><!--SECTION SIGN -->
+<!ENTITY semi             "&#59;"   ><!--SEMICOLON -->
+<!--<!ENTITY shy          "&#173;"  --><!--SOFT HYPHEN -->
+<!ENTITY shy              "&#45;"   ><!--SOFT HYPHEN replaced with HYPHEN-MINUS D18949 -->
+<!ENTITY sol              "&#47;"   ><!--SOLIDUS -->
+<!ENTITY sung             "&#9834;" ><!--EIGHTH NOTE -->
+<!ENTITY sup1             "&#185;"  ><!--SUPERSCRIPT ONE -->
+<!ENTITY sup2             "&#178;"  ><!--SUPERSCRIPT TWO -->
+<!ENTITY sup3             "&#179;"  ><!--SUPERSCRIPT THREE -->
+<!ENTITY times            "&#215;"  ><!--MULTIPLICATION SIGN -->
+<!ENTITY trade            "&#8482;" ><!--TRADE MARK SIGN -->
+<!ENTITY uarr             "&#8593;" ><!--UPWARDS ARROW -->
+<!ENTITY verbar           "&#124;"  ><!--VERTICAL LINE -->
+<!ENTITY yen              "&#165;"  ><!--YEN SIGN -->

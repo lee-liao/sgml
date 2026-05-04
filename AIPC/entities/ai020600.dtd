@@ -1,0 +1,665 @@
+<!-- ======================================================= -->
+<!--                        DTD header                       -->
+<!-- ======================================================= -->
+<!--                                                         -->
+<!--  This DTD is for an Aircraft Illustrated Parts Catalog  -->
+<!--  DTD reference:                                         -->
+<!--              "-//ATA-TEXT//DTD AIPC-VER6-LEVEL2//EN"    -->
+<!--  DTD level: Level 2                                     -->
+<!--  Rev Date:    08 Jan 2001                               -->
+<!--  Parsed Date: 08 Jan 2001                               -->
+<!--  Version 6: Incorporated ISOgrk2,3,4 & ISOlat1. Added   -->
+<!--             optional element LEGALNTC (Legal Notice) to -->
+<!--             document structure. Added attribute IMGAREA -->
+<!--             to Sheet. Made changes to PNRDATA and ITEM  -->
+<!--             according to CRs submitted by Boeing and    -->
+<!--             approved by the AIPC DTD Registered Users.  -->
+<!--  Version 5.4:Add implied attribute EQTMFR to FIGURE to  -->
+<!--             be used for identifying the manufacturer of -->
+<!--             a component or piece of equipment.          -->
+<!--  Version 5.3:Improves DTD structures, proposed by       -->
+<!--             Boeing. Affected structures are PNRDATA and -->
+<!--             IPR elements.                               -->
+<!--  Version 5.2:Improves DTD structures, proposed by       -->
+<!--             Boeing. Affected structures are Front Matter-->
+<!--             sections, ITEM and PNRDATA elements.        -->
+<!--  Version 5.1a:Corrects DTD, modifications proposed by   -->
+<!--             Airbus to reflect interchangeability data.  -->
+<!--             Affected structures are RPLS, RPLBY, INTW,  -->
+<!--             CONDINT. Remove INTCOND, CONDLINE.          -->
+<!--  Version 5.1:Incorporates modifications proposed by     -->
+<!--             Airbus. Affected structures are RPLS, RPLBY,-->
+<!--             INTW, CONDINT, INTCOND, CONDLINE            -->
+<!--  Version 5:Incorporates modifications proposed by       -->
+<!--             Boeing. Affected structures are MAD, ITEM,  -->
+<!--             RWD, SBCDATA, RWS, PNRDATA                  -->
+<!--  Version 4.1:Incorporates modifications to comply with  -->
+<!--             ATA TEXT.TECHREQ V3.2                       -->
+<!-- DOCTYPE aipc  [   -->
+<!-- The following set of declarations may be referred to 
+     using a public entity as follows: 
+<!DOCTYPE aipc PUBLIC 
+"-//ATA-TEXT//DTD AIPC-VER6-LEVEL2//EN"                      -->
+ 
+<!-- ======================================================= -->
+ 
+<!-- ======================================================= -->
+<!--                      NOTATIONS                          -->
+<!-- ======================================================= -->
+ 
+<!NOTATION     cgm       PUBLIC
+     "-//USA-DOD//NOTATION Computer Graphics Metafile//EN"     >
+ 
+<!NOTATION     ccitt4    PUBLIC
+     "-//USA-DOD//NOTATION CCITT Group 4 Facsimile//EN"        >
+<!-- ======================================================= -->
+
+<!-- ======================================================= -->
+<!--                      ENTITIES                           -->
+<!-- ======================================================= -->
+ 
+<!ENTITY  % text    "(para | graphic | unlist | txtgrphc | note 
+                      | table | numlist)+"                     >
+<!ENTITY  % revatt
+          "chg      (N|R|D|U)      #REQUIRED
+           key       ID            #REQUIRED
+           revdate   NUMBER        #REQUIRED"                  >
+ 
+<!ENTITY  % yesorno      "NUMBER"                              >
+ 
+<!ENTITY   % ISOtech     PUBLIC 
+     "ISO 8879-1986//ENTITIES   General Technical//EN"           >
+<!ENTITY   % ISOpub      PUBLIC 
+     "ISO 8879-1986//ENTITIES Publishing//EN"                    >
+<!ENTITY   % ISOnum      PUBLIC 
+     "ISO 8879-1986//ENTITIES   Numeric and Special Graphic//EN" >
+<!ENTITY   % ISOgrk1     PUBLIC 
+     "ISO 8879-1986//ENTITIES   Greek Letters//EN"               >
+<!ENTITY   % ISOgrk2     PUBLIC 
+     "ISO 8879-1986//ENTITIES Monotoniko Greek//EN"              >
+<!ENTITY   % ISOgrk3     PUBLIC 
+     "ISO 8879-1986//ENTITIES Greek Symbols//EN"                 >
+     
+<!-- jk 20140131 removing %ISOgrk4;  because it causes unnecessary errors in sx log -->     
+<!--ENTITY   % ISOgrk4     PUBLIC 
+     "ISO 8879-1986//ENTITIES Alternative Greek Symbols//EN"     -->
+<!ENTITY   % ISOlat1     PUBLIC 
+     "ISO 8879-1986//ENTITIES Added Latin 1//EN"                 >
+
+<!-- jk 20140131 removing %ISOgrk4;  because it causes unnecessary errors in sx log -->
+%ISOtech; %ISOpub; %ISOnum; %ISOgrk1; %ISOgrk2; %ISOgrk3;
+%ISOlat1; 
+
+<!-- ======================================================= -->
+ 
+<!-- ======================================================= -->
+<!--                   AIPC HIGH LEVEL STRUCTURE             -->
+<!-- ======================================================= -->
+ 
+<!ELEMENT aipc      - -  ((title, legalntc?, mfmatr, dplist, 
+                           pnrfile) | increv)
+                         +(revst | revend | cocst | cocend 
+                         | hotlink)                            >
+<!ATTLIST aipc
+          model     CDATA          #REQUIRED
+          oidate    NUMBER         #REQUIRED
+          revdate   NUMBER         #REQUIRED
+          tsn       CDATA          #REQUIRED
+          docnbr    CDATA          #IMPLIED
+          cus       CDATA          #IMPLIED
+          chg       (N|R|U)        #REQUIRED
+          lang      CDATA          #REQUIRED
+          cusname   CDATA          #IMPLIED
+          spl       CDATA          #REQUIRED                   >
+<!-- ======================================================= -->
+<!-- ======================================================= -->
+<!--                   INCREMENTAL REVISION                  -->
+<!-- ======================================================= -->
+ 
+<!ELEMENT increv    - -  (transltr?, legalntc?, (intro | illtech
+                         | effxref | stadiag | zoning | fmkitlst 
+                         | vendlist | sblist | majdwg | glossary 
+                         | chapter | section | unit | figure 
+                         | item | sheet | pnrdata)+)           >
+ 
+<!ELEMENT transltr - -  (title, ((title?, %text;)+ | list1))   >
+<!ATTLIST transltr 
+          oldkey    NAME           #IMPLIED 
+          %revatt;                                             >
+
+<!-- ======================================================= -->
+<!--       Legal Notice Information                          -->
+<!-- ======================================================= -->
+
+<!ELEMENT legalntc  - - (exprtcl | cpyrght | proptary | geninfo)+>
+<!ATTLIST legalntc
+          %revatt;                                             >
+
+<!ELEMENT proptary  - - (fullstmt, partstmt?)                  >
+<!ELEMENT fullstmt  - - (title?, cpyrght?, para+)              >
+<!ELEMENT partstmt  - - (title?, para+)                        >
+<!ELEMENT exprtcl   - - (para | unlist | numlist | note)+      >
+<!ELEMENT cpyrght   - - (year*, holder*, geninfo)              >
+<!ELEMENT year      - - (#PCDATA)                              >
+<!ELEMENT holder    - - (#PCDATA)                              >
+<!ELEMENT geninfo   - - (para | unlist | numlist | note)+      >
+
+<!-- ======================================================= -->
+<!-- ======================================================= -->
+<!--                    FRONT MATTER                         -->
+<!--  Front Matter consists of an introduction, an airplane  -->
+<!--  cross-reference list, station diagrams, zones, filter  -->
+<!--  maintenance kit list, vendor list, service bulletin    -->
+<!--  list, major drawing list, and glossary.                -->
+<!-- ======================================================= -->
+ 
+ <!ELEMENT mfmatr    - -  (transltr?, intro, illtech?, effxref,  
+                           stadiag?, zoning?, fmkitlst?, vendlist,
+                           sblist, majdwg?, glossary?)
+                         +(refint | refext)                    >
+ 
+<!ELEMENT refint    - -  (#PCDATA)                             >
+<!ATTLIST refint
+          refid     IDREF          #IMPLIED
+          reftype   CDATA          #IMPLIED                    >
+ 
+<!ELEMENT refext    - -  (#PCDATA)                             >
+<!ATTLIST refext
+          refloc    CDATA          #IMPLIED
+          refmodel  CDATA          #IMPLIED
+          refspl    CDATA          #IMPLIED
+          refman    CDATA          #IMPLIED
+          docnbr    CDATA          #IMPLIED                    >
+ 
+<!ELEMENT intro     - -  (title, ((title?, %text;)+ | list1))  >
+<!ATTLIST intro
+          oldkey    NAME           #IMPLIED
+          %revatt;                                             >
+ 
+<!ELEMENT illtech   - -  ((title, %text;) | deleted)           >
+<!ATTLIST illtech
+          oldkey    NAME           #IMPLIED 
+          %revatt;                                             >
+ 
+<!ELEMENT effxref   - -  (title, (%text;)?, effdata+)          >
+<!ATTLIST effxref
+          oldkey    NAME           #IMPLIED
+          %revatt;                                             >
+
+<!ELEMENT effdata   - -  (modtype, cec, ect?, venbr?, esnbr?,
+                         benbr?, msnbr, acn, fslgnbr?, cusaid?)>
+
+<!ELEMENT modtype   - -  (#PCDATA)                             >
+
+<!ELEMENT cec       - -  (#PCDATA)                             >
+<!ELEMENT ect       - -  (#PCDATA)                             >
+<!ELEMENT venbr     - -  (#PCDATA)                             >
+<!ELEMENT esnbr     - -  (#PCDATA)                             >
+<!ELEMENT benbr     - -  (#PCDATA)                             >
+<!ELEMENT msnbr     - -  (#PCDATA)                             >
+<!ELEMENT acn       - -  (#PCDATA)                             >
+<!ELEMENT fslgnbr   - -  (#PCDATA)                             >
+<!ELEMENT cusaid    - -  (#PCDATA)                             >
+ 
+<!ELEMENT stadiag   - -  ((title, stadata+) | deleted)         >
+<!ATTLIST stadiag
+          oldkey    NAME           #IMPLIED
+          %revatt;                                             >
+ 
+<!ELEMENT stadata   - -  (%text;)                              >
+ 
+<!ELEMENT zoning    - -  ((title, zondata+) | deleted)         >
+<!ATTLIST zoning
+          oldkey    NAME           #IMPLIED
+          %revatt;                                             >
+ 
+<!ELEMENT zondata   - -  (%text;)                              >
+ 
+<!ELEMENT fmkitlst  - -  ((title, fmktdata+) | deleted)        >
+<!ATTLIST fmkitlst
+          oldkey    NAME           #IMPLIED
+          %revatt;                                             >
+ 
+<!ELEMENT fmktdata  - -  (kitnbr, rplktnbr?, fltrdata, ktdata+)>
+<!ELEMENT kitnbr    - -  (#PCDATA)                             >
+<!ELEMENT rplktnbr  - -  (#PCDATA)                             >
+<!ELEMENT fltrdata  - -  (kitdescr, (pnr, csd?)*)              >
+<!ELEMENT kitdescr  - -  (#PCDATA)                             >
+<!ELEMENT ktdata    - -  (pnr, opt*, upa)                      >
+ 
+<!ELEMENT vendlist  - -  (title, (%text;)?, vendata+)          >
+<!ATTLIST vendlist
+          oldkey    NAME           #IMPLIED
+          %revatt;                                             >
+ 
+<!ELEMENT vendata   - -  (mfr, mad)                            > 
+<!ELEMENT mfr       - -  (#PCDATA)                             >
+<!ATTLIST mfr
+          amfr      %yesorno;      #IMPLIED                    >
+<!ELEMENT mad       - -  (venname?, venaddr*, veninfo*)        >
+<!ELEMENT venname   - -  (#PCDATA)                             >
+<!ELEMENT venaddr   - -  (#PCDATA)                             >
+<!ELEMENT veninfo   - -  (#PCDATA)                             >
+ 
+<!ELEMENT sblist    - -  (title, (%text;)?,(sbdata+ | isempty))>
+<!ATTLIST sblist
+          oldkey    NAME           #IMPLIED
+          %revatt;                                             >
+ 
+<!ELEMENT sbdata    - -  (sbnrmfr?, mdnrmfr*, cocnrmfr*, ics, 
+                             custeff?)                         >
+<!ELEMENT sbnrmfr   - -  (sbnbr, mfr?)                         >
+<!ELEMENT mdnrmfr   - -  (mdnbr, mfr?)                         >
+<!ELEMENT cocnrmfr  - -  (cocnbr, mfr?)                        >
+<!ELEMENT sbnbr     - -  (#PCDATA)                             >
+<!ELEMENT mdnbr     - -  (#PCDATA)                             >
+<!ELEMENT cocnbr    - -  (#PCDATA)                             >
+<!ELEMENT ics       - -  (#PCDATA)                             >
+ 
+<!ELEMENT custeff   - -  (cus, effrc)+                         >
+<!ELEMENT cus       - -  (#PCDATA)                             >
+<!ELEMENT effrc     - -  (#PCDATA)                             >
+ 
+<!ELEMENT majdwg    - -  ((title, (%text;)?, dwgdata+)|deleted)>
+<!ATTLIST majdwg
+          oldkey    NAME           #IMPLIED
+          %revatt;                                             >
+ 
+<!ELEMENT dwgdata   - -  (dwg, dwgtitle)                       >
+<!ELEMENT dwg       - -  (#PCDATA)                             >
+ 
+<!ELEMENT dwgtitle  - -  (#PCDATA)                             >
+<!ATTLIST dwgtitle
+          indent         NUMBER         #REQUIRED              >
+ 
+<!ELEMENT glossary  - -  ((title,(%text;)?, glosdata+)|deleted)>
+<!ATTLIST glossary
+          oldkey    NAME           #IMPLIED
+          %revatt;                                             >
+ 
+<!ELEMENT glosdata  - -  (term, def)                           >
+<!ELEMENT term      - -  (#PCDATA)                             >
+<!ELEMENT def       - -  (#PCDATA)                             >
+<!-- ======================================================= -->
+ 
+<!-- ======================================================= -->
+<!--                DETAIL PARTS LIST                        -->
+<!--  Contains all the information associated with an item   -->
+<!--  in the Detailed Parts List.                            -->
+<!-- ======================================================= -->
+ 
+<!ELEMENT dplist    - -  (chapter+)                            >
+ 
+<!ELEMENT chapter   - -  ((title, section+) | deleted)         >
+<!ATTLIST chapter
+          chapnbr        NUMBER         #REQUIRED
+          %revatt;                                             >
+ 
+<!ELEMENT section   - -  ((title, unit+) | deleted)            >
+<!ATTLIST section
+          chapnbr        NUMBER         #REQUIRED
+          sectnbr        NUMBER         #REQUIRED
+          %revatt;                                             >
+ 
+<!ELEMENT unit      - -  ((title?, figure+) | deleted)         >
+<!ATTLIST unit
+          chapnbr        NUMBER         #REQUIRED
+          sectnbr        NUMBER         #REQUIRED
+          unitnbr        NUMBER         #REQUIRED
+          %revatt;                                             >
+ 
+<!ELEMENT figure    - -  ((effect, title, graphic, prtlist) 
+                         | deleted)                            >
+<!ATTLIST figure
+          chapnbr        NUMBER         #REQUIRED
+          sectnbr        NUMBER         #REQUIRED
+          unitnbr        NUMBER         #REQUIRED
+          fignbr         CDATA          #REQUIRED
+          eqtmfr         CDATA          #IMPLIED
+          %revatt;                                             >
+ 
+<!ELEMENT effect    - o  EMPTY                                 >
+<!ATTLIST effect
+          effrg          CDATA          #REQUIRED              >
+<!ELEMENT prtlist   - -  (item+)                               >
+ 
+<!ELEMENT item      - -((effect,pnrmfr,upa,tqa,(adt|bde|bfe|cswmfr
+                        |einmfr|ffrref|fmkmfr|grpref|imimfr|intw
+                        |ipr|lbl|lcpmfr|lfgmfr|lid|lod|lop|lspmfr
+                        |mdl|msc|obsmfr|oidmfr|optmfr|ors|ovund
+                        |pan|pcd|pfd|pld|pnu|pspmfr|qsb|refext|refint
+                        |ron|rplby|rpls|rpo|rwdmfr|rws|sbcdata
+                        |sbd|sfn|srd|sti|swr|tbd|tbm|uoamfr
+                        |uwpmfr)*) | deleted)    >
+
+<!ATTLIST item
+          chapnbr        NUMBER         #REQUIRED
+          sectnbr        NUMBER         #REQUIRED
+          unitnbr        NUMBER         #REQUIRED
+          fignbr         CDATA          #REQUIRED
+          itemnbr        CDATA          #REQUIRED
+          illusind       %yesorno;      "1"
+          indent         NUMBER         #REQUIRED
+          attach         %yesorno;      "0"
+          %revatt;                                             >
+ 
+<!ELEMENT pnrmfr    - -  (pnr, mfr)                            >
+<!ELEMENT pnr       - -  (#PCDATA)                             >
+<!ELEMENT pcd       - -  (#PCDATA)                             >
+<!ELEMENT pld       - -  (#PCDATA)                             >
+<!ELEMENT sbd       - -  (#PCDATA)                             >
+<!ELEMENT srd       - -  (#PCDATA)                             >
+<!ELEMENT upa       - -  (#PCDATA)                             >
+<!ELEMENT tqa       - -  (#PCDATA)                             >
+<!ELEMENT adt       - -  (#PCDATA)                             >
+<!ELEMENT bde       - o   EMPTY                                >
+<!ELEMENT bfe       - o   EMPTY                                >
+<!ELEMENT einmfr    - -  (ein, mfr?)                           >
+<!ELEMENT ein       - -  (#PCDATA)                             >
+<!ELEMENT ffrref    - -  (ffr,(chaptitl,refint+)+)             >
+<!ELEMENT ffr       - -  (#PCDATA)                             >
+<!ELEMENT chaptitl  - -  (#PCDATA)                             >
+<!ELEMENT fmkmfr    - -  (fmk, mfr?)                           >
+<!ELEMENT fmk       - -  (#PCDATA)                             >
+<!ELEMENT ipr       - O   EMPTY                                >
+<!ELEMENT lfgmfr    - -  ((lfg, mfr?)+, lfgtext?)              >
+<!ELEMENT lfg       - -  (#PCDATA)                             >
+<!ELEMENT lfgtext   - -  (#PCDATA)                             >
+<!ELEMENT lod       - -  (#PCDATA)                             >
+<!ELEMENT lid       - -  (#PCDATA)                             >
+<!ELEMENT mdl       - -  (#PCDATA)                             >
+<!ELEMENT msc       - -  (#PCDATA)                             >
+<!ELEMENT oidmfr    - -  (oid, mfr?)                           >
+<!ELEMENT oid       - -  (#PCDATA)                             >
+<!ELEMENT ovund     - -  (#PCDATA)                             >
+<!ELEMENT pan       - -  (#PCDATA)                             >
+<!ELEMENT ron       - -  (rontext, ronref?)                    >
+<!ELEMENT rontext   - -  (#PCDATA)                             >
+<!ELEMENT ronref    - -  (sbnrmfr|slnbrmfr|rondate)            >
+<!ELEMENT slnbrmfr  - -  (slnbr,mfr)                           >
+<!ELEMENT slnbr     - -  (#PCDATA)                             >
+<!ELEMENT rondate   - -  (#PCDATA)                             >
+<!ELEMENT rpo       - -  (#PCDATA)                             >
+<!ELEMENT rwdmfr    - -  (rwd, mfr?)                           >
+<!ELEMENT rwd       - -  (#PCDATA)                             >
+<!ATTLIST rwd
+          rwdtype         CDATA             #IMPLIED           >
+ 
+<!ELEMENT sbcdata   - -  (effect?, mfr?, sbc, adn?)            >
+<!ELEMENT sbc       - -  (#PCDATA)                             >
+<!ATTLIST sbc
+          chgnbr          CDATA             #IMPLIED
+          chgtype         (sb|sl|rr|mr|coc|as|cb) #IMPLIED
+          chgcond         CDATA             #IMPLIED           >
+ 
+<!ELEMENT rws       - -  (pnr, mfr)                            >
+<!ATTLIST rws
+          chgnbr          CDATA             #IMPLIED
+          chgtype         (sb|sl|rr|mr|coc|as|cb) #IMPLIED
+          chgcond         CDATA             #IMPLIED           >
+<!ELEMENT adn       - -  (#PCDATA)                             >
+<!ELEMENT sfn       - O   EMPTY                                >
+<!ELEMENT sti       - -  (#PCDATA)                             >
+<!ELEMENT tbd       - -  (#PCDATA)                             >
+<!ELEMENT uoamfr    - -  (uoa, mfr?)                           >
+<!ELEMENT uoa       - -  (#PCDATA)                             >
+<!ELEMENT uwpmfr    - -  (uwp, mfr?)                           >
+<!ELEMENT uwp       - -  (#PCDATA)                             >
+<!ELEMENT lop       - -  (#PCDATA)                             >
+<!ELEMENT pfd       - -  (#PCDATA)                             >
+<!ELEMENT swr       - -  (#PCDATA)                             >
+<!ELEMENT cswmfr    - -  (csw, mfr?)                           >
+<!ELEMENT csw       - -  (#PCDATA)                             >
+<!ELEMENT imimfr    - -  (imi, mfr?)                           >
+<!ELEMENT imi       - -  (#PCDATA)                             >
+<!ELEMENT lbl       - -  (#PCDATA)                             >
+<!ELEMENT lcpmfr    - -  (lcp, mfr?)                           >
+<!ELEMENT lcp       - -  (#PCDATA)                             >
+<!ELEMENT lspmfr    - -  (lsp, mfr?)                           >
+<!ELEMENT lsp       - -  (#PCDATA)                             >
+<!ELEMENT obsmfr    - -  (obs, mfr?)                           >
+<!ELEMENT obs       - -  (#PCDATA)                             >
+<!ELEMENT ors       - -  (#PCDATA)                             >
+<!ELEMENT pnu       - -  (#PCDATA)                             >
+<!ELEMENT qsb       - -  (#PCDATA)                             >
+<!ELEMENT tbm       - -  (#PCDATA)                             >
+<!ELEMENT grpref    - -  ((chaptitl, refint+)+)                >
+<!ATTLIST grpref
+          grptype         CDATA             #IMPLIED           >
+<!ELEMENT rpls      - -  (pnr, mfr, condint?)                  >
+<!ELEMENT rplby     - -  (pnr, mfr, condint?)                  >
+<!ELEMENT intw      - -  (pnr, mfr)                            >
+<!ELEMENT condint   - -  (#PCDATA)                             >
+<!-- ======================================================= -->
+ 
+<!-- ======================================================= -->
+<!--                PART NUMBER FILE                         -->
+<!--  Contains all the information associated with a         -->
+<!--  part number, such as:                                  -->
+<!--    Altered/Modified From part number                    -->
+<!--    Alternate part number                                -->
+<!--    Buy Next Higher Assembly part                        -->
+<!--    Buy With part                                        -->
+<!--    Control Specification/Drawing Number                 -->
+<!--    Local Fabrication Material                           -->
+<!--    optional parts                                       -->
+<!--    Preferred Spare part number                          -->
+<!-- ======================================================= -->
+ 
+<!ELEMENT pnrfile   - -  (pnrdata)+                            >
+ 
+<!ELEMENT pnrdata   - -  ((pnrmfr, kwd, (afpmfr | alprtnbr
+                         | apnmfr | bnpmfr | bwpmfr | csdmfr 
+                         | intw | lbl | lfmmfr | mnr | opn | optmfr
+                         | osc| pspmfr | refext | rplby | rpls 
+                         | submfr | tpnmfr)*) | deleted)       >
+<!ATTLIST pnrdata
+          %revatt;                                             >
+ 
+<!ELEMENT kwd       - -  (#PCDATA)                             >
+<!ELEMENT alprtnbr  - -  (#PCDATA)                             >
+<!ELEMENT opn       - -  (#PCDATA)                             >
+<!ELEMENT osc       - -  (#PCDATA)                             >
+<!ELEMENT afpmfr    - -  (afp, mfr, alprtnbr?)                 >
+<!ELEMENT afp       - -  (#PCDATA)                             >
+<!ELEMENT apnmfr    - -  ((apn, mfr, alprtnbr?)+, apntext?)    >
+<!ELEMENT apn       - -  (#PCDATA)                             >
+<!ELEMENT apntext   - -  (#PCDATA)                             >
+<!ELEMENT bnpmfr    - -  (bnp, mfr, alprtnbr?)                 >
+<!ELEMENT bnp       - -  (#PCDATA)                             >
+<!ELEMENT bwpmfr    - -  (bwp, mfr, alprtnbr?)                 >
+<!ELEMENT bwp       - -  (#PCDATA)                             >
+<!ELEMENT csdmfr    - -  (csd, mfr, alprtnbr?)                 >
+<!ELEMENT csd       - -  (#PCDATA)                             >
+<!ELEMENT lfmmfr    - -  (lfm, mfr?, alprtnbr?)                >
+<!ELEMENT lfm       - -  (rpnr?, %text;)+                      >
+<!ELEMENT rpnr      - -  (#PCDATA)                             >
+
+<!ELEMENT mnr       - -  (#PCDATA)                             >
+<!ATTLIST mnr
+          description    CDATA         #IMPLIED                >
+<!ELEMENT optmfr    - -  (opt, mfr, alprtnbr?)                 >
+<!ELEMENT opt       - -  (#PCDATA)                             >
+<!ELEMENT pspmfr    - -  (psp, mfr, alprtnbr?)                 >
+<!ELEMENT psp       - -  (#PCDATA)                             >
+<!ELEMENT submfr    - -  (sub, mfr, alprtnbr?)                 >
+<!ELEMENT sub       - -  (#PCDATA)                             >
+<!ELEMENT tpnmfr    - -  (tpn, mfr?)                           >
+<!ELEMENT tpn       - -  (#PCDATA)                             >
+<!-- ======================================================= -->
+
+
+<!-- ======================================================= -->
+<!--     TABLE (CELLULAR, CALS BASED)                        -->
+<!-- ======================================================= -->
+ 
+<!ELEMENT  table    - - ((title?,tgroup,ftnote*)|graphic+)
+                                                      -(table) >
+<!ATTLIST  table
+           tabstyle NMTOKEN      #IMPLIED  
+           frame    (top|bottom|topbot|all
+                    |sides|none) #IMPLIED
+           colsep   %yesorno;    #IMPLIED
+           rowsep   %yesorno;    #IMPLIED
+           orient   (port|land)  #IMPLIED
+           pgwide   %yesorno;    #IMPLIED
+           id       ID           #IMPLIED                      >
+ 
+<!ELEMENT  tgroup   - o (colspec*,spanspec*,thead?,tfoot?,tbody)>
+<!ATTLIST  tgroup
+           cols     NUMBER       #REQUIRED
+           colsep   %yesorno;    #IMPLIED
+           rowsep   %yesorno;    #IMPLIED
+           align    (left|right|center|justify|char) 'left'
+           charoff  NUTOKEN      '50'
+           char     CDATA        ''                            >
+ 
+<!ELEMENT  colspec   - o  EMPTY                                >
+<!ATTLIST  colspec
+           colnum   NUMBER       #IMPLIED
+           colname  NMTOKEN      #IMPLIED
+           align    (left|right|center|justify|char) #IMPLIED
+           charoff  NUTOKEN      #IMPLIED
+           char     CDATA        #IMPLIED
+           colwidth CDATA        #IMPLIED
+           colsep   %yesorno;    #IMPLIED
+           rowsep   %yesorno;    #IMPLIED                      >
+ 
+<!ELEMENT  spanspec  - o  EMPTY                                >
+<!ATTLIST  spanspec
+           namest   NMTOKEN      #REQUIRED
+           nameend  NMTOKEN      #REQUIRED
+           spanname NMTOKEN      #IMPLIED
+           align    (left|right|center|justify|char) 'center'
+           charoff  NUTOKEN      #IMPLIED
+           char     CDATA        #IMPLIED
+           colsep   %yesorno;    #IMPLIED
+           rowsep   %yesorno;    #IMPLIED                      >
+ 
+<!ELEMENT  (thead|tfoot)  - o  (colspec*,row+)                 >
+<!ELEMENT  tbody          - o  (row+)                          >
+<!ATTLIST  thead
+           valign   (top|middle|bottom) 'bottom'               >
+<!ATTLIST  (tfoot|tbody)
+           valign  (top|middle|bottom) 'top'                   >
+ 
+<!ELEMENT  row    - o  (entry+)                                >
+<!ATTLIST  row
+           rowsep   %yesorno;    #IMPLIED                      >
+ 
+<!ELEMENT  entry  - o  (%text;)*                               >
+<!ATTLIST  entry
+           colname  NMTOKEN      #IMPLIED
+           namest   NMTOKEN      #IMPLIED
+           nameend  NMTOKEN      #IMPLIED
+           spanname NMTOKEN      #IMPLIED
+           morerows NUMBER       '0'
+           colsep   %yesorno;    #IMPLIED
+           rowsep   %yesorno;    #IMPLIED
+           rotate   %yesorno;    '0'
+           valign  (top|middle|bottom)  'top'
+           align   (left|right|center|justify|char) #IMPLIED
+           charoff  NUTOKEN      #IMPLIED
+           char     CDATA        #IMPLIED                      >
+ 
+<!ELEMENT  ftnote   - - %text;                                 >
+<!ATTLIST  ftnote  
+           ftnoteid ID           #REQUIRED                     >
+<!-- ======================================================= -->
+
+<!-- ======================================================= -->
+<!--                GRAPHIC                                  -->
+<!-- ======================================================= -->
+
+<!ELEMENT graphic   - -  (sheet+)                              >
+
+<!ELEMENT sheet     - -  (title? | deleted)                    >
+<!ATTLIST sheet
+          sheetnbr       CDATA          #REQUIRED
+          gnbr           ENTITY         #REQUIRED
+          imgarea  (AP|BP|CP|DL|EL|FP|GP|HL|IL)  #IMPLIED
+          %revatt;                                             >
+<!-- ======================================================= -->
+
+<!-- ======================================================= -->
+<!--                UNNUMBERED LIST                          -->
+<!-- ======================================================= -->
+
+<!ELEMENT unlist    - -  (unlitem+)                            >
+<!ATTLIST unlist
+          bulltype  (NONE|BULLET|NDASH|MDASH|DIAMOND
+                    |ASTERISK|DELTA|SQUARE|SYSTEM)     "SYSTEM">
+<!ELEMENT unlitem   - -  (para+)                               >
+
+<!ELEMENT numlist   - - (numlitem+)                            >
+<!ATTLIST numlist
+          numtype   (NNP|AUP|NNB|ALB|NNS|RUP|RLP|RUR|RLR
+                    |NNR|AUR|ALR)    'NNP'                     >
+<!ELEMENT numlitem - - (para+)                                 >
+<!-- ======================================================= -->
+
+<!-- ======================================================= -->
+<!--                PARAGRAPH & TEXT GRAPHIC                 -->
+<!-- ======================================================= -->
+<!ELEMENT para      - -  (#PCDATA)                             >
+
+<!ELEMENT txtgrphc  - -  (txtline+)                            >
+<!ELEMENT txtline   - -  (#PCDATA)                             >
+<!-- ======================================================= -->
+ 
+<!-- ======================================================= -->
+<!--                NESTED LISTS                             -->
+<!-- ======================================================= -->
+ 
+<!ELEMENT list1     - -  (l1item+)                             >
+<!ELEMENT list2     - -  (l2item+)                             >
+<!ELEMENT list3     - -  (l3item+)                             >
+<!ELEMENT list4     - -  (l4item+)                             >
+<!ELEMENT list5     - -  (l5item+)                             >
+<!ELEMENT list6     - -  (l6item+)                             >
+<!ELEMENT list7     - -  (l7item+)                             >
+ 
+<!--  List Item  -->
+ 
+<!ELEMENT l1item    - -  (title?, (%text;)?, list2?)           >
+<!ELEMENT l2item    - -  (title?, (%text;)?, list3?)           >
+<!ELEMENT l3item    - -  (title?, (%text;)?, list4?)           >
+<!ELEMENT l4item    - -  (title?, (%text;)?, list5?)           >
+<!ELEMENT l5item    - -  (title?, (%text;)?, list6?)           >
+<!ELEMENT l6item    - -  (title?, (%text;)?, list7?)           >
+<!ELEMENT l7item    - -  (%text;)                              >
+<!-- ======================================================= -->
+ 
+<!-- ======================================================= -->
+<!--                HOTLINK                                  -->
+<!--  Retrieval Engine"s Cross Reference Mechanism           -->
+<!-- ======================================================= -->
+ 
+<!ELEMENT hotlink   - o  EMPTY                                 >
+<!ATTLIST hotlink
+          targetrefid    CDATA          #IMPLIED
+          targetid       CDATA          #IMPLIED               >
+<!-- ======================================================= -->
+ 
+<!-- ======================================================= -->
+<!--             NOTE, TITLE, REVISION MARKINGS              -->
+<!-- ======================================================= -->
+ 
+<!ELEMENT note      - - %text;                         -(note) >
+ 
+<!ELEMENT title     - -  (#PCDATA)                             >
+<!ELEMENT revst     - o  EMPTY                                 >
+<!ELEMENT revend    - o  EMPTY                                 >
+<!ELEMENT cocst     - o  EMPTY                                 >
+<!ELEMENT cocend    - o  EMPTY                                 >
+<!-- ======================================================= -->
+ 
+<!-- ======================================================= -->
+<!--                DELETED, ISEMPTY                         -->
+<!--  Element for marking a deleted anchor                   -->
+<!--  Element for showing an empty element                   -->
+<!-- ======================================================= -->
+ 
+<!ELEMENT deleted   - o  EMPTY                                 >
+<!ELEMENT isempty   - o  EMPTY                                 >
+<!--   ]>  -->

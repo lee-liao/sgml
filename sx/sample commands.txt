@@ -1,0 +1,25 @@
+This sx.exe is a component in James Clark's SP version 1.3.4.
+File sp134.dll is a support dll of sx.exe.
+
+Instruction of SP could be found at
+http://www.jclark.com/sp/
+
+Instruction of sx could be found at
+http://www.jclark.com/sp/sx.htm
+
+SP could be downloaded from
+http://www.jclark.com/sp/howtoget.htm
+========================================================================================================================================
+"sx.exe" -wall -xlower -xndata -butf-8 -f"log.txt" -E99999 -c"D:\sx\entities\catalog" -D"D:\sx" "de01005.sdl" "aipc.dtd" "aipc.sgm" > aipc.xml
+
+ "sx.exe" 
+-wall 
+-xlower 
+-butf-8 
+-E99999 
+-C"entities\catalog" 
+-f"log.txt" 
+-xndata 
+"de01005.sdl" 
+"aipc.dtd" 
+"aipc.sgm"
